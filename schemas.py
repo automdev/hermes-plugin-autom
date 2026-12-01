@@ -430,13 +430,17 @@ TOOLS = {
         'Other search engines',
     ),
     'autom_bing_search': (
-        'Bing web search: the first page of organic results (title, link, snippet, position), by country (cc), location or GPS coordinates. Costs 1 credit per call.',
+        'Bing web search: organic results (title, link, snippet, position), by country (cc), location or GPS coordinates, with pagination. Costs 1 credit per call.',
         {
             "type": "object",
             "properties": {
                 "query": {
                     "type": "string",
                     "description": "The search query you want to run on Bing."
+                },
+                "page": {
+                    "type": "number",
+                    "description": "Page number (2 for the second page). Leave it out for the first page. Pages after the first are not limited to cc."
                 },
                 "num": {
                     "type": "number",
@@ -464,7 +468,7 @@ TOOLS = {
             ]
         },
         'GET /v1/bing/search',
-        {'query': 'query', 'num': 'num', 'location': 'location', 'lat': 'lat', 'lon': 'lon', 'cc': 'cc'},
+        {'query': 'query', 'page': 'page', 'num': 'num', 'location': 'location', 'lat': 'lat', 'lon': 'lon', 'cc': 'cc'},
         {},
         '1',
         'Other search engines',

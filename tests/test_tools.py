@@ -153,13 +153,12 @@ def test_without_key_no_request_is_sent(no_key, calls):
     assert calls == []
 
 
-def test_bing_no_longer_takes_page(api_key, calls):
-    # Autom's Bing answers 500 whenever page is sent (1 included), so the tool leaves it out of its schema
-    # and drops it if a model sends it anyway.
-    assert "page" not in TOOLS["autom_bing_search"][1]["properties"]
+def test_bing_sends_page_when_asked(api_key, calls):
+    # Autom fixed Bing's pagination on 2026-12-01 (1.1.1 and 1.1.2 had dropped page).
+    assert "page" in TOOLS["autom_bing_search"][1]["properties"]
     calls.respond({"organic_results": []})
-    run("autom_bing_search", {"query": "web scraping api", "page": 1, "cc": "fr"})
-    assert query(calls[0]) == {"query": "web scraping api", "cc": "fr"}
+    run("autom_bing_search", {"query": "web scraping api", "page": 2, "cc": "fr"})
+    assert query(calls[0]) == {"query": "web scraping api", "page": "2", "cc": "fr"}
 
 
 def test_bing_takes_cc_but_not_mkt(api_key, calls):

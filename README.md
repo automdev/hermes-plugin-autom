@@ -60,7 +60,7 @@ Search tools take a `query`. Optional arguments (country, language, location, pa
 | Tool | What it returns | Input | Credits |
 |---|---|---|---|
 | `autom_search` | Web search with automatic fallback: one call tries Google, then Brave, Bing, DuckDuckGo, Yahoo and Baidu until one answers, and returns its organic results (title, link, snippet, position). Set engines to choose the order. First page only. | `query` | 1 |
-| `autom_bing_search` | Bing web search: the first page of organic results (title, link, snippet, position), by country (`cc`), location or GPS coordinates. | `query` | 1 |
+| `autom_bing_search` | Bing web search: organic results (title, link, snippet, position), by country (`cc`), location or GPS coordinates, with pagination (pages after the first are not limited to `cc`). | `query` | 1 |
 | `autom_brave_search` | Brave Search web search: organic results (title, link, snippet, position), by country (gl) and language (hl), with pagination. | `query` | 1 |
 | `autom_brave_images` | Brave image search: images with title, source page, image URL, thumbnail and size, with SafeSearch and pagination. | `query` | 1 |
 | `autom_brave_videos` | Brave video search: videos with title, channel, duration, date, thumbnail and link, with SafeSearch and pagination. | `query` | 1 |

@@ -11,7 +11,7 @@ from agent.secret_scope import get_secret
 
 BASE_URL = "https://api.autom.dev"
 KEY_ENV = "AUTOM_API_KEY"
-USER_AGENT = "hermes-plugin-autom/1.1.2"
+USER_AGENT = "hermes-plugin-autom/1.1.3"
 TIMEOUT_SECONDS = 60
 
 
