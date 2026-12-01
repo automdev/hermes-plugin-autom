@@ -151,3 +151,26 @@ def test_without_key_no_request_is_sent(no_key, calls):
     result = run('autom_google_search', {'query': 'web scraping api', 'gl': 'fr', 'page': 2})
     assert "AUTOM_API_KEY" in result["error"]
     assert calls == []
+
+
+def test_bing_no_longer_takes_page(api_key, calls):
+    # Autom's Bing answers 500 whenever page is sent (1 included), so the tool leaves it out of its schema
+    # and drops it if a model sends it anyway.
+    assert "page" not in TOOLS["autom_bing_search"][1]["properties"]
+    calls.respond({"organic_results": []})
+    run("autom_bing_search", {"query": "web scraping api", "page": 1, "cc": "fr"})
+    assert query(calls[0]) == {"query": "web scraping api", "cc": "fr"}
+
+
+def test_bing_refuses_mkt_and_cc_together_before_any_request(api_key, calls):
+    calls.respond({})
+    result = run("autom_bing_search", {"query": "web scraping api", "mkt": "fr-FR", "cc": "fr"})
+    assert result == {"error": "Autom: send mkt or cc, not both"}
+    assert calls == []
+
+
+@pytest.mark.parametrize("market", [{"mkt": "fr-FR"}, {"cc": "fr"}])
+def test_bing_takes_mkt_or_cc_alone(api_key, calls, market):
+    calls.respond({"organic_results": []})
+    run("autom_bing_search", {"query": "web scraping api", **market})
+    assert query(calls[0]) == {"query": "web scraping api", **market}

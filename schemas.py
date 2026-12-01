@@ -430,17 +430,13 @@ TOOLS = {
         'Other search engines',
     ),
     'autom_bing_search': (
-        'Bing web search: organic results (title, link, snippet, position), by market (mkt), country (cc), location or GPS coordinates, with pagination. Costs 1 credit per call.',
+        'Bing web search: the first page of organic results (title, link, snippet, position), by market (mkt) or country (cc), location or GPS coordinates. Set mkt or cc (not both): without either, Bing answers from a default market and results can be off-topic. Costs 1 credit per call.',
         {
             "type": "object",
             "properties": {
                 "query": {
                     "type": "string",
                     "description": "The search query you want to run on Bing."
-                },
-                "page": {
-                    "type": "number",
-                    "description": "Page number for pagination (1 = first page). Default: 1."
                 },
                 "num": {
                     "type": "number",
@@ -472,7 +468,7 @@ TOOLS = {
             ]
         },
         'GET /v1/bing/search',
-        {'query': 'query', 'page': 'page', 'num': 'num', 'location': 'location', 'lat': 'lat', 'lon': 'lon', 'mkt': 'mkt', 'cc': 'cc'},
+        {'query': 'query', 'num': 'num', 'location': 'location', 'lat': 'lat', 'lon': 'lon', 'mkt': 'mkt', 'cc': 'cc'},
         {},
         '1',
         'Other search engines',
@@ -678,4 +674,11 @@ TOOLS = {
         None,
         'Account and helpers',
     ),
+}
+
+
+# Arguments a tool refuses together, checked before any request (no credit spent). Bing takes a market or a
+# country, not both: the API answers 500 when it gets mkt and cc in one call.
+EXCLUSIVE = {
+    "autom_bing_search": [("mkt", "cc")],
 }
