@@ -1,5 +1,5 @@
 name: autom
-version: 1.1.1
+version: 1.1.2
 description: "Search engine results for Hermes: Google Search, News, Images, Videos, Shopping, Maps and Autocomplete, plus Bing, Brave, DuckDuckGo and Yahoo, through the Autom SERP API. Also a web_search backend."
 author: Autom
 license: MIT

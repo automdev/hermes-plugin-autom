@@ -6,7 +6,7 @@ import json
 import urllib.parse
 
 from . import _client
-from .schemas import EXCLUSIVE, TOOLS
+from .schemas import TOOLS
 
 
 def _arguments(name, args):
@@ -22,9 +22,6 @@ def _arguments(name, args):
             path_values[api_name] = urllib.parse.quote(str(value).strip(), safe="")
         else:
             values[api_name] = value
-    for first, second in EXCLUSIVE.get(name, []):
-        if mapping[first] in values and mapping[second] in values:
-            raise ValueError(f"send {first} or {second}, not both")
     for arg in schema.get("required", []):
         if mapping.get(arg) not in values and mapping.get(arg) not in path_values:
             raise ValueError(f"{arg} is required")

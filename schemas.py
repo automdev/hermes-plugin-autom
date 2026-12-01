@@ -430,7 +430,7 @@ TOOLS = {
         'Other search engines',
     ),
     'autom_bing_search': (
-        'Bing web search: the first page of organic results (title, link, snippet, position), by market (mkt) or country (cc), location or GPS coordinates. Set mkt or cc (not both): without either, Bing answers from a default market and results can be off-topic. Costs 1 credit per call.',
+        'Bing web search: the first page of organic results (title, link, snippet, position), by country (cc), location or GPS coordinates. Costs 1 credit per call.',
         {
             "type": "object",
             "properties": {
@@ -454,13 +454,9 @@ TOOLS = {
                     "type": "number",
                     "description": "GPS longitude for the search origin."
                 },
-                "mkt": {
-                    "type": "string",
-                    "description": "Market code where results come from (e.g. en-US). Cannot be used together with cc."
-                },
                 "cc": {
                     "type": "string",
-                    "description": "Country code to search from (2-letter ISO 3166-1). Cannot be used together with mkt."
+                    "description": "Country code to search from (2-letter ISO 3166-1, e.g. us or fr)."
                 }
             },
             "required": [
@@ -468,7 +464,7 @@ TOOLS = {
             ]
         },
         'GET /v1/bing/search',
-        {'query': 'query', 'num': 'num', 'location': 'location', 'lat': 'lat', 'lon': 'lon', 'mkt': 'mkt', 'cc': 'cc'},
+        {'query': 'query', 'num': 'num', 'location': 'location', 'lat': 'lat', 'lon': 'lon', 'cc': 'cc'},
         {},
         '1',
         'Other search engines',
@@ -674,11 +670,4 @@ TOOLS = {
         None,
         'Account and helpers',
     ),
-}
-
-
-# Arguments a tool refuses together, checked before any request (no credit spent). Bing takes a market or a
-# country, not both: the API answers 500 when it gets mkt and cc in one call.
-EXCLUSIVE = {
-    "autom_bing_search": [("mkt", "cc")],
 }

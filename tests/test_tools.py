@@ -162,15 +162,9 @@ def test_bing_no_longer_takes_page(api_key, calls):
     assert query(calls[0]) == {"query": "web scraping api", "cc": "fr"}
 
 
-def test_bing_refuses_mkt_and_cc_together_before_any_request(api_key, calls):
-    calls.respond({})
-    result = run("autom_bing_search", {"query": "web scraping api", "mkt": "fr-FR", "cc": "fr"})
-    assert result == {"error": "Autom: send mkt or cc, not both"}
-    assert calls == []
-
-
-@pytest.mark.parametrize("market", [{"mkt": "fr-FR"}, {"cc": "fr"}])
-def test_bing_takes_mkt_or_cc_alone(api_key, calls, market):
+def test_bing_takes_cc_but_not_mkt(api_key, calls):
+    # Autom's Bing answers 500 to mkt alone (and to page), so the tool offers cc only and drops the others.
+    assert "mkt" not in TOOLS["autom_bing_search"][1]["properties"]
     calls.respond({"organic_results": []})
-    run("autom_bing_search", {"query": "web scraping api", **market})
-    assert query(calls[0]) == {"query": "web scraping api", **market}
+    run("autom_bing_search", {"query": "web scraping api", "cc": "fr", "mkt": "fr-FR"})
+    assert query(calls[0]) == {"query": "web scraping api", "cc": "fr"}
