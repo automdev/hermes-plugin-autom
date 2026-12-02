@@ -47,7 +47,7 @@ class Calls(list):
                 raise urllib.error.HTTPError(request.full_url, status, "error", {}, io.BytesIO(json.dumps(payload).encode()))
             return FakeResponse(json.dumps(payload).encode())
 
-        self.monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+        self.monkeypatch.setattr(_client._OPENER, "open", urlopen)
 
 
 @pytest.fixture
@@ -143,7 +143,7 @@ def test_unreachable_api(api_key, monkeypatch):
     def urlopen(request, timeout):
         raise urllib.error.URLError("down")
 
-    monkeypatch.setattr(_client.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(_client._OPENER, "open", urlopen)
     assert run('autom_google_search', {'query': 'web scraping api', 'gl': 'fr', 'page': 2}) == {"error": "Autom: could not reach the API"}
 
 

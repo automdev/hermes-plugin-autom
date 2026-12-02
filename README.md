@@ -141,7 +141,7 @@ The backend is search only, so keep an extract backend for `web_extract`. The to
 
 ## What it does on your machine
 
-- **Network:** calls `https://api.autom.dev` only, with your `AUTOM_API_KEY`. Calls use credits on your Autom account.
+- **Network:** calls `https://api.autom.dev` only, with your `AUTOM_API_KEY`. Calls use credits on your Autom account. A redirect to any other address is refused, so the key never leaves the API host.
 - **Credentials:** reads the key only through Hermes's secret scope. It stores nothing.
 - **Nothing else:** no files written, no processes started, no telemetry, no self-update. Standard library only, no dependencies.
 
